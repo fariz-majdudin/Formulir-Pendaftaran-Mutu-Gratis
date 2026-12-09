@@ -1804,6 +1804,12 @@
       container.innerHTML = '';
 
       if (currentStage === 0) {
+        // Tahap 1: Disclaimer + Pernyataan Berbayar + Identitas Peserta
+        container.appendChild(createDisclaimerBox());
+        container.appendChild(createConsentCheckbox({
+          id: 'setuju_berbayar',
+          text: 'Saya memahami dan menyetujui bahwa pelatihan yang dipilih merupakan pelatihan berbayar sesuai ketentuan PP No. 50 Tahun 2023 dan PMK No. 140 Tahun 2023.'
+        }));
 
         container.appendChild(createTextField({
           id: 'nama_lengkap',
