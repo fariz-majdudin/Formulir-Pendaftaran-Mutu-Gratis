@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Pendaftaran Pelatihan Metrologi T.A. 2027</title>
+  <title>Portal Pendaftaran Pelatihan Bidang Mutu (Berbayar)</title>
   <style>
     :root {
       --navy-950: #0b2240;
@@ -427,6 +427,20 @@
       padding-left: 14px;
     }
 
+    .textarea-control {
+      padding: 11px 14px;
+      min-height: 110px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .char-counter {
+      margin-top: 5px;
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--text-light);
+    }
+
     .form-control:focus {
       border-color: var(--teal-600);
       box-shadow: 0 0 0 3px rgba(14, 116, 131, 0.14);
@@ -567,7 +581,7 @@
       color: var(--navy-950);
     }
 
-    /* Select with quick filter */
+    /* Select */
     .select-filter-wrap {
       display: flex;
       flex-direction: column;
@@ -592,18 +606,29 @@
       box-shadow: 0 0 0 3px rgba(14, 116, 131, 0.14);
     }
 
+    .field-group.has-error .select-control {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
     /* Info Pill / Branch Badge */
     .branch-banner {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: var(--radius-md);
       background: #f0f9ff;
       border: 1px solid #bae6fd;
       color: #0c4a6e;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .branch-banner svg {
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     /* Review Summary & Disclaimer */
@@ -956,10 +981,6 @@
 
     /* Responsive Mobile/Tablet */
     @media (max-width: 860px) {
-      .banner-right {
-        display: none;
-      }
-
       .workspace-grid {
         grid-template-columns: 1fr;
         padding: 14px;
@@ -1034,7 +1055,7 @@
     <div class="portal-shell">
       <!-- Top Header Banner (Gambar Google Drive + Fallback) -->
       <header class="top-banner">
-        <img id="headerBannerImg" class="banner-image" alt="Portal Pendaftaran Pelatihan Metrologi T.A. 2027"
+        <img id="headerBannerImg" class="banner-image" alt="Portal Pendaftaran Pelatihan Bidang Mutu (Berbayar)"
           style="display:none;" />
 
         <div id="headerFallback" class="banner-fallback">
@@ -1042,16 +1063,14 @@
             <div class="brand-badge" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v18"></path>
-                <path d="M5 7h14"></path>
-                <path d="M5 7l-2.5 6a3.5 3.5 0 0 0 5 0L5 7z"></path>
-                <path d="M19 7l-2.5 6a3.5 3.5 0 0 0 5 0L19 7z"></path>
-                <path d="M8 21h8"></path>
+                <path d="M9 3h6"></path>
+                <path d="M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"></path>
+                <path d="M7.5 14h9"></path>
               </svg>
             </div>
             <div>
-              <h1 class="banner-title">Portal Pendaftaran Pelatihan Metrologi</h1>
-              <p class="banner-subtitle">Tahun Anggaran 2027</p>
+              <h1 class="banner-title">Portal Pendaftaran Pelatihan Bidang Mutu</h1>
+              <p class="banner-subtitle">Skema Berbayar (PNBP / APBD) &bull; Semua Pelatihan &amp; Jabatan &bull; BPAMM</p>
             </div>
           </div>
         </div>
@@ -1072,7 +1091,7 @@
         <aside class="sidebar-card">
           <ol class="stepper-list" id="stepperList"></ol>
 
-          <!-- Bottom Decorative Clipboard + Calendar Illustration -->
+          <!-- Bottom Decorative Lab / Clipboard Illustration -->
           <div class="sidebar-illustration" aria-hidden="true">
             <svg width="165" height="135" viewBox="0 0 165 135" fill="none">
               <ellipse cx="82" cy="120" rx="64" ry="8" fill="#dbeafe" />
@@ -1098,15 +1117,10 @@
                 stroke-linejoin="round" />
               <rect x="72" y="80" width="20" height="4" rx="2" fill="#cbd5e1" />
 
-              <!-- Mini Calendar -->
-              <rect x="96" y="76" width="42" height="40" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2" />
-              <rect x="96" y="76" width="42" height="12" rx="5" fill="#0e7483" />
-              <rect x="103" y="94" width="6" height="5" rx="1" fill="#0e7483" />
-              <rect x="114" y="94" width="6" height="5" rx="1" fill="#94a3b8" />
-              <rect x="125" y="94" width="6" height="5" rx="1" fill="#94a3b8" />
-              <rect x="103" y="103" width="6" height="5" rx="1" fill="#94a3b8" />
-              <rect x="114" y="103" width="6" height="5" rx="1" fill="#0e7483" />
-              <rect x="125" y="103" width="6" height="5" rx="1" fill="#94a3b8" />
+              <!-- Flask badge -->
+              <circle cx="118" cy="94" r="20" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <path d="M113 83h10M115 83v6l-5 8a1.5 1.5 0 0 0 1.3 2.2h13.4a1.5 1.5 0 0 0 1.3-2.2l-5-8v-6" stroke="#0e7483" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M112.5 94h11" stroke="#14919b" stroke-width="1.8" stroke-linecap="round" />
             </svg>
           </div>
         </aside>
@@ -1114,11 +1128,11 @@
         <!-- Right Main Form Card -->
         <main class="main-card" id="mainCard">
           <div class="progress-row">
-            <span class="progress-stage-text" id="progressStageText">Tahap 1 dari 5</span>
+            <span class="progress-stage-text" id="progressStageText">Tahap 1 dari 6</span>
             <div class="progress-track">
-              <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
+              <div class="progress-fill" id="progressFill" style="width: 17%;"></div>
             </div>
-            <span class="progress-pct-pill" id="progressPctPill">20% selesai</span>
+            <span class="progress-pct-pill" id="progressPctPill">17% selesai</span>
           </div>
 
           <div class="section-head">
@@ -1151,14 +1165,16 @@
 
   <script>
     /**
-     * KONFIGURASI KATALOG & INTEGRASI LMS KUDAGANG
-     * - Anda dapat menghubungkan pengiriman form ke Google Apps Script / REST API lewat `WEBHOOK_URL`.
-     * - Daftar pelatihan & alasan pada `TRAINING_CATALOG` dapat disesuaikan dengan katalog resmi T.A. 2027.
+     * KONFIGURASI PORTAL PENDAFTARAN PELATIHAN BIDANG MUTU (BERBAYAR - SEMUA PELATIHAN)
+     * - Sumber data unit & jadwal pelatihan merujuk pada Surat Dinas Program dan Jadwal Pelatihan Bidang Metrologi dan Mutu
+     *   serta Data Unit Pengujian/Sertifikasi Mutu Barang.
+     * - Isi `webhookUrl` dengan Web App URL Google Apps Script (Code-mutu-berbayar.gs) yang terhubung ke spreadsheet tujuan Anda.
      */
     const PORTAL_CONFIG = {
-      storageKey: 'kudagang_portal_metrologi_2027_v2',
-      webhookUrl: 'https://script.google.com/macros/s/AKfycbwQMI18p8lDuv4JexFwQQrxu7cNIjglyi6ViPJePCHgOGns_t5JqKFJ2TYSzY-ujFGx8g/exec',
-      // Tempel link Google Drive (misal: https://drive.google.com/file/d/FILE_ID/view?usp=sharing) atau File ID gambar header di sini:
+      storageKey: 'kudagang_portal_mutu_berbayar_semua_pelatihan_v1',
+      // Ganti/isi dengan URL Web App Google Apps Script (Code-mutu-berbayar.gs):
+      webhookUrl: 'https://script.google.com/macros/s/AKfycbzluX8GrqSB_ia7xHxyPJwLLE2AbUF22DbhyNSAj-rBDshqIK0F4eSl4i9BkYedEkQ6/exec',
+      // Tempel link Google Drive atau URL gambar banner header khusus Mutu (jika kosong akan menampilkan header bawaan Mutu):
       headerImageUrl: 'https://lh3.googleusercontent.com/d/1BZXQPfEmZfGsL6zKuZdlmR8M657n5lOo'
     };
 
@@ -1172,19 +1188,19 @@
       {
         id: 'kepegawaian',
         title: 'Profil Kepegawaian',
-        desc: 'Lengkapi pangkat/golongan, pendidikan, jabatan, dan kewenangan metrologi.',
+        desc: 'Lengkapi pangkat/golongan ruang, pendidikan terakhir, dan jenjang jabatan PMB.',
         icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>'
       },
       {
         id: 'instansi',
         title: 'Informasi Instansi',
-        desc: 'Isi kontak aktif, unit kerja, dan instansi/daerah yang menaungi.',
+        desc: 'Isi kontak aktif, instansi pembina/naungan, unit kerja mutu, dan email unit kerja.',
         icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>'
       },
       {
         id: 'pelatihan',
         title: 'Pilihan Pelatihan',
-        desc: 'Tentukan prioritas pelatihan T.A. 2027 sesuai jabatan Anda.',
+        desc: 'Tentukan prioritas pelatihan Bidang Mutu (terbuka untuk semua jenjang jabatan).',
         icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
       },
       {
@@ -1220,115 +1236,155 @@
 
     const EDUCATION_OPTIONS = ['SMA', 'D3', 'S1/D4', 'S2', 'S3'];
 
-    const JABATAN_OPTIONS = [
-      'Penera Ahli Pertama',
-      'Penera Ahli Muda',
-      'Penera Ahli Madya',
-      'Penera Terampil',
-      'Penera Mahir',
-      'Penera Penyelia',
-      'Pengamat Tera Pemula',
-      'Pengamat Tera Terampil',
-      'Pengamat Tera Mahir',
-      'Pengamat Tera Penyelia',
-      'Pengawas Perdagangan Ahli Pertama',
-      'Pengawas Perdagangan Ahli Muda',
-      'Pengawas Perdagangan Ahli Madya',
+    // Jenjang Jabatan Penguji Mutu Barang (PMB) sesuai permintaan
+    const JABATAN_PMB_OPTIONS = [
+      'Penguji Mutu Barang Pemula',
+      'Penguji Mutu Barang Terampil',
+      'Penguji Mutu Barang Mahir',
+      'Penguji Mutu Barang Penyelia',
+      'Penguji Mutu Barang Ahli Pertama',
+      'Penguji Mutu Barang Ahli Muda',
+      'Penguji Mutu Barang Ahli Madya',
       'Lainnya'
     ];
 
-    const KEMENDAG_UNITS = [
-      'Direktorat Metrologi',
-      'Balai Pengujian UTTP',
-      'Balai Pengelolaan SUML',
-      'BSML Regional I',
-      'BSML Regional II',
-      'BSML Regional III',
-      'BSML Regional IV'
+    // Daftar Unit Kerja Resmi Bidang Mutu (mengacu Sheet1 & DATA UNIT)
+    const KEMENDAG_MUTU_UNITS = [
+      {
+        name: 'Balai Kalibrasi',
+        address: 'Jl. Raya Bogor Km 26 Ciracas Jakarta Timur',
+        email: 'spj.balaikalibrasippmb@gmail.com'
+      },
+      {
+        name: 'Balai Pengujian Mutu Barang',
+        address: 'Jl. Raya Bogor Km 26 Ciracas Jakarta Timur',
+        email: 'spjb_bpmb@kemendag.go.id; bpmb@kemendag.go.id'
+      },
+      {
+        name: 'Balai Sertifikasi',
+        address: 'Jl. Raya Bogor KM. 26 Ciracas Jakarta Timur',
+        email: 'lsproppmb@gmail.com'
+      },
+      {
+        name: 'Direktorat Standardisasi dan Pengendalian Mutu',
+        address: 'Jl. Raya Bogor KM. 26 Ciracas Jakarta Timur',
+        email: 'sekretaris.dirpmb@yahoo.com'
+      }
     ];
 
-    // Daftar Naungan Unit Kerja (mengikuti urutan Q16 pada form asli + kode wilayah standar)
+    const KEMENPERIN_UNITS = [
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Banda Aceh', address: 'Jl. Cut Nyak Dhin No. 377 Lamteumen Timur Banda Aceh', email: 'brs-ba@yahoo.com' },
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Medan', address: 'Jl. Sisingamangaraja No.24 Medan 20217', email: 'bind_medan@kemenperin.go.id' },
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Padang', address: 'Jl. Raya LIK No. 23, Ulu Gadut, Kota Padang', email: 'baristandpadang@kemenperin.go.id' },
+      { name: 'Balai Pengembangan Produk dan Standardisasi Industri Pekanbaru', address: 'Jl. Hang Tuah Ujung No.124 Rejosari, Tenayan Raya, Pekanbaru', email: 'bppsipekanbaru@kemenperin.go.id' },
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Palembang', address: 'Jl. Perindustrian 2 No. 12 KM. 9 Sukarami Palembang', email: 'baristandpalembang.kemenperin@gmail.com' },
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Bandar Lampung', address: 'Jl. Bypass Soekarno Hatta KM.1 Rajabasa', email: 'baristandlampung@gmail.com' },
+      { name: 'Balai Besar Standardisasi dan Pelayanan Jasa Industri Kimia dan Kemasan Jakarta', address: 'Jl. Balai Kimia No. 1, Pekayon, Pasar Rebo, Jakarta', email: 'bbkk@cbn.net.id' },
+      { name: 'Balai Besar Industri Agro Bogor', address: 'Jl. Ir. H. Juanda No 11 Bogor', email: 'cabi@bbia.go.id' },
+      { name: 'Balai Besar Keramik Bandung', address: 'Jl. Jend A. Yani No.392, Bandung', email: 'keramik@bbk.go.id' },
+      { name: 'Balai Besar Bahan dan Barang Teknik Bandung', address: 'Jl. Sangkuriang No.14 Coblong Bandung 40135', email: 'b4t@b4t.go.id' },
+      { name: 'Balai Besar Logam dan Mesin Bandung', address: 'Jl. Sangkuriang No.12 Coblong Bandung 40135', email: 'bblm@kemenperin.go.id' },
+      { name: 'Balai Besar Pulp dan Kertas Bandung', address: 'Jl. Raya Dayeuhkolot No 132 Bandung 40258', email: 'bbpk@bbpk.go.id' },
+      { name: 'Balai Besar Tekstil Bandung', address: 'Jl. Jendral Ahmad Yani No. 390 Bandung 40272', email: 'texirdti@bdg.centrin.net.id' },
+      { name: 'Balai Besar Teknologi Pencegahan Pencemaran Industri Semarang', address: 'Jl. Ki Mangunsarkoro No. 6 Semarang 50136', email: 'bbtppi.kemenperin@gmail.com' },
+      { name: 'Balai Besar Kulit, Karet, dan Plastik Yogyakarta', address: 'Jl. Sokonandi No. 9 Yogyakarta', email: 'bbkkp_jogja@yahoo.com' },
+      { name: 'Balai Besar Kerajinan dan Batik Yogyakarta', address: 'Jl. Kusumanegara No 7 Yogyakarta', email: 'bbkb@kemenperin.go.id' },
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Surabaya', address: 'Jl. Jagir Wonokromo No.360 Surabaya', email: 'baristandsurabaya@kemenperin.go.id' },
+      { name: 'Balai Pengembangan Industri Persepatuan Indonesia', address: 'Kompleks Pasar Wisata, Kedensari, Tanggulangin, Sidoarjo', email: 'bpipi@kemenperin.go.id' },
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Pontianak', address: 'Jl. Budi Utomo No. 41 Pontianak 78243', email: 'pjt.baristandptk@gmail.com' },
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Samarinda', address: 'Jl. MT. Haryono / Jl. Banggeris No.1 Samarinda', email: 'baristandsamarinda@kemenperin.go.id' },
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Banjarbaru', address: 'Jl. Panglima Batur Barat No. 2 Banjarbaru 70711', email: 'baristand.banjarbaru@gmail.com' },
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Manado', address: 'Jl. Mapanget Raya KM.05 Kel. Paniki Dua Kec. Mapanget - Manado', email: 'brsmanado@yahoo.com' },
+      { name: 'Balai Besar Industri Hasil Perkebunan Makassar', address: 'Jl. Prof. Abdurrhaman Basalamah No 28 Makassar', email: 'bbihp@kemenperin.go.id' },
+      { name: 'Balai Standardisasi dan Pelayanan Jasa Industri Ambon', address: 'Jl. Kebun Cengkeh Batu Merah Atas Ambon', email: 'biam_kecebon@yahoo.com' }
+    ];
+
+    const PEMPROV_UNITS = [
+      { name: 'UPTD BPSMB Disperindag Provinsi Aceh', address: 'Jl. Banda Aceh - Medan KM. 4,5 Desa Meunasah Manyang, Kec. Ingin Jaya, Kab. Aceh Besar', email: 'bpsmb_aceh@yahoo.com' },
+      { name: 'UPT. PSMB Medan Disperindag Provinsi Sumatera Utara', address: 'Jl. STM No.17 Kampung Baru Medan', email: 'bpsmbmedan1@yahoo.com' },
+      { name: 'UPTD BPMB Disperindag Provinsi Sumatera Barat', address: 'Jl. Belibis No.3 Air Tawar Padang', email: 'bpmb.padang@yahoo.co.id' },
+      { name: 'UPT. PSMB Disperindagkop dan UKM Provinsi Riau', address: 'Jl. DR. Sutomo No. 108 Pekanbaru 1127', email: 'bpmb.pekanbaru@gmail.com' },
+      { name: 'Dinas Perdagangan Provinsi Kepulauan Riau', address: 'Komplek Perkantoran Pemerintah Provinsi Kepulauan Riau, Gedung B.1 Lt.3', email: 'dagri.kepri2011@gmail.com' },
+      { name: 'UPTD BPSMB Disperindag Provinsi Jambi', address: 'Jl. Letjen Soeprapto No 29 Telanaipura Kota Jambi', email: 'uptdbpsmb.jambi@gmail.com' },
+      { name: 'UPTD BPMB Disperindag Provinsi Bengkulu', address: 'Jl. Mangga V Sidomulyo Lingkar Timur Bengkulu 38229', email: 'bppmbbengkulu@gmail.com' },
+      { name: 'UPTD BPSMB Dinas Perdagangan Provinsi Sumatera Selatan', address: 'Jl. Demang Lebar Daun No. 2610, Palembang 30139', email: 'uptdbpsmb@gmail.com' },
+      { name: 'UPTD BSPM Disperindag Provinsi Kepulauan Bangka Belitung', address: 'Jl. Depati Amir No. 203 KM. 3 Kel. Keramat, Kec. Rangkui, Pangkal Pinang', email: 'bpsmbtu@gmail.com' },
+      { name: 'UPTD BPSMB Dinas Perdagangan Provinsi Lampung', address: 'Jl. Cut Mutia No.36 Teluk Betung, Bandar Lampung', email: 'bpsmblampung@gmail.com' },
+      { name: 'UPPISPPPKUKM Dinas PPKUKM Provinsi DKI Jakarta', address: 'Jl. Letjen Suprapto Kav.3 RT.10/RW.7, Kec. Cempaka Putih, Jakarta Pusat', email: 'uikt.dkijakarta@gmail.com' },
+      { name: 'Unit Pengelola Penilaian Kesesuaian Bahan dan Barang Teknik Dinas PPKUKM Provinsi DKI Jakarta', address: 'Jl. Letjen Suprapto Kav.3 RT.10/RW.7, Kec. Cempaka Putih, Jakarta Pusat', email: 'bahanbarangteknik@jakarta.go.id' },
+      { name: 'BPTSI / BPSMB Disperindag Provinsi Banten', address: 'Jl. Raya Jakarta KM. 4,5 Pakupatan Serang', email: 'bpsmbprovinsibanten@gmail.com' },
+      { name: 'UPTD BPSMB Keramik dan Tabung Gas Bogor Disperindag Provinsi Jawa Barat', address: 'Jl. Raya Tajur No.52, Pakuan, Kec. Bogor Selatan, Kota Bogor 16134', email: 'bspmbbogor.52@gmail.com' },
+      { name: 'UPTD BPSMB Logam dan Elektronika Karawang Disperindag Provinsi Jawa Barat', address: 'Jl. Husni Hamid No.4, Nagasari, Kec. Karawang Barat, Kab. Karawang 41312', email: 'bpsmblekrw@gmail.com' },
+      { name: 'UPTD BPSMB Agro Bandung Disperindag Provinsi Jawa Barat', address: 'Jl. Raya Cinunuk No. 204 Desa Cinunuk, Kec. Cileunyi, Kab. Bandung 40624', email: 'bspmb.bandung@gmail.com' },
+      { name: 'UPTD BPSMB Air Minum Dalam Kemasan (AMDK) Cirebon, Disperindag Provinsi Jawa Barat', address: 'Jl. Dr. Wahidin Sudirohusodo No.14, Kota Cirebon', email: 'bspmbcirebon@gmail.com' },
+      { name: 'BPSMB Surakarta - Provinsi Jawa Tengah', address: 'Jl. Pajang-Kartasura KM.8 Pabelan, Kartasura, Sukoharjo 57169', email: 'bpsmbsurakarta@yahoo.com' },
+      { name: 'BPSMB Semarang - Provinsi Jawa Tengah', address: 'Jl. Brigjen Sudiarto No. 327 Pedurungan, Semarang 50191', email: 'bpsmbsemarang.adm@gmail.com' },
+      { name: 'Disperindag Provinsi Jawa Timur', address: 'Jl. Siwalankerto Utara II/42 Surabaya 60236', email: 'disperindag@jatimprov.go.id' },
+      { name: 'UPT PSMB - LT Surabaya | Provinsi Jawa Timur', address: 'Jl. Gayung Kebonsari Dalam No.12A Surabaya', email: 'upt.psmbltsby@gmail.com' },
+      { name: 'UPT PSMB - LT Jember | Provinsi Jawa Timur', address: 'Jl. Kalimantan No.1 Jember', email: 'pengujianmututembakau@yahoo.co.id' },
+      { name: 'UPT BPSMB Disperindag Provinsi Bali', address: 'Jl. Raya Puputan Niti Mandala Renon, Denpasar', email: 'bpsmb_bali@yahoo.co.id' },
+      { name: 'Disperindagkop dan UMKM Provinsi Kalimantan Utara', address: 'Jl. Raya Sengkawit Kompleks Pasar Induk Tanjung Selor 77212', email: 'disperindagkop_umkm_kaltara@yahoo.co.id' },
+      { name: 'Dinas Pertanian Kab. Bulungan | Provinsi Kalimantan Utara', address: 'Jl. Kolonel Soetadji - Tanjung Selor Kab. Bulungan', email: '' },
+      { name: 'UPT. PSMB Dinas PPESDM Provinsi Kalimantan Barat', address: 'Jl. Abdurrahman Saleh No.31 Pontianak', email: 'upsmbkalbar@yahoo.co.id' },
+      { name: 'UPT BPSMB Disdagperin Provinsi Kalimantan Tengah', address: 'Jl. RTA. Milono Km 5,5 Palangka Raya 73112', email: 'bpsmbkalteng@yahoo.com' },
+      { name: 'UPTD BPSMB Disperindagkop UKM Provinsi Kalimantan Timur', address: 'Jl. MT. Haryono No.45, Samarinda', email: 'bpsmb_kaltim@yahoo.co.id' },
+      { name: 'UPT BPSMB Dinas Perdagangan Provinsi Kalimantan Selatan', address: 'Jl. Panglima Batur No. 1 Banjarbaru 70711', email: 'bpsmbprovkalsel@gmail.com' },
+      { name: 'UPTD BPMB Disperindag Provinsi Sulawesi Utara', address: 'Jl. Pumorow No 79 Manado 95119', email: 'bpsmb.manado@gmail.com' },
+      { name: 'UPTD Balai Pengujian dan Sertifikasi Mutu Barang Diskumperindag Provinsi Gorontalo', address: 'Jl. Tinaloga No.4, Ds. Toto Utara Kec. Kabila, Bone Bolango', email: 'bpsmb.gorontalo@gmail.com' },
+      { name: 'UPT PSMB Disperindag Provinsi Sulawesi Tengah', address: 'Jl. RA. Kartini No. 43 Palu', email: 'psmb_palu@yahoo.com' },
+      { name: 'UPTD BPSMB Disperindagkop & UMKM Provinsi Sulawesi Barat', address: 'Jl. Martadinata - Mamuju', email: 'bpsmbsulbar@yahoo.co.id' },
+      { name: 'UPTD BPSMB Disperindag Provinsi Sulawesi Tenggara', address: 'Jl. Dr. Sam Ratulangi No. 14 Kendari 93111', email: 'bpsmbindagsultra@gmail.com' },
+      { name: 'UPT BPSMB Dinas Perdagangan Provinsi Sulawesi Selatan', address: 'Jl. Andi Pangeran Pettarani Makassar', email: 'bpsmbsulsel@yahoo.com' },
+      { name: 'Dinas Perindustrian dan Perdagangan Provinsi Nusa Tenggara Timur', address: 'Dinas Perindustrian dan Perdagangan Provinsi Nusa Tenggara Timur', email: 'dinas.perindustrian@yahoo.com' },
+      { name: 'UPTD BPSMB Dinas Perindag Provinsi Maluku', address: 'Jl. A.M. Sangaji No. 66 Ambon', email: 'bpsmbmaluku@gmail.com' },
+      { name: 'UPTD BPSMB Disperindag Provinsi Maluku Utara', address: 'Jl. Raya Makugawene Ubo Ubo Kel. Tabona Ternate 97717', email: 'bpsmbternate@gmail.com' },
+      { name: 'UPTD BPPMB Disperindag Provinsi Papua Barat', address: 'Jl. Klamono KM. 14 Sorong Prov. Papua Barat', email: 'bppmbpapuabarat@gmail.com' },
+      { name: 'UPTD Balai Pengujian Mutu Barang dan Normalisasi Produk Industri Dinas Perindustrian, Perdagangan, Koperasi, UKM, dan Tenaga Kerja Provinsi Papua', address: 'Jl. Raya Sentani No.17 dekat Taman Makan Pahlawan, Waena Jayapura', email: 'bpmnpi_papua@yahoo.co.id' }
+    ];
+
+    const OTHER_MINISTRY_UNITS = [
+      { name: 'Balai Besar Survey dan Pengujian Ketenagalistrikan, Energi Baru Terbarukan dan Konservasi Energi (BBSP KEBTKE) - KESDM', address: '', email: '' },
+      { name: 'Balai Besar Pengujian Minyak dan Gas Bumi (Lemigas) - KESDM', address: '', email: '' },
+      { name: 'Balai Besar Pengujian Mineral dan Batubara (Tekmira) - KESDM', address: '', email: '' },
+      { name: 'Balai Besar Survey dan Pemetaan Geologi Kelautan (BBSPGL) - KESDM', address: '', email: '' },
+      { name: 'Pusat Penelitian Kimia - BRIN / LIPI', address: 'Kawasan Puspiptek Serpong, Tangerang Selatan', email: 'rcchem@mail.lipi.go.id' }
+    ];
+
     const INSTITUTIONS = [
-      { label: 'Kementerian Perdagangan', type: 'kemendag' },
-      { label: 'Kementerian/Lembaga lainnya diluar Kemendag', type: 'none' },
-      { label: 'Aceh', type: 'province', code: '11' },
-      { label: 'Sumatera Utara', type: 'province', code: '12' },
-      { label: 'Sumatera Barat', type: 'province', code: '13' },
-      { label: 'Riau', type: 'province', code: '14' },
-      { label: 'Jambi', type: 'province', code: '15' },
-      { label: 'Sumatera Selatan', type: 'province', code: '16' },
-      { label: 'Bengkulu', type: 'province', code: '17' },
-      { label: 'Lampung', type: 'province', code: '18' },
-      { label: 'Kepulauan Riau', type: 'province', code: '21' },
-      { label: 'Bangka Belitung', type: 'province', code: '19' },
-      { label: 'Banten', type: 'province', code: '36' },
-      { label: 'DKI Jakarta', type: 'none' },
-      { label: 'Jawa Barat', type: 'province', code: '32' },
-      { label: 'Jawa Tengah', type: 'province', code: '33' },
-      { label: 'Jawa Timur', type: 'province', code: '35' },
-      { label: 'D.I. Yogyakarta', type: 'province', code: '34' },
-      { label: 'Bali', type: 'province', code: '51' },
-      { label: 'Nusa Tenggara Barat', type: 'province', code: '52' },
-      { label: 'Nusa Tenggara Timur', type: 'province', code: '53' },
-      { label: 'Kalimantan Barat', type: 'province', code: '61' },
-      { label: 'Kalimantan Tengah', type: 'province', code: '62' },
-      { label: 'Kalimantan Selatan', type: 'province', code: '63' },
-      { label: 'Kalimantan Timur', type: 'province', code: '64' },
-      { label: 'Kalimantan Utara', type: 'province', code: '65' },
-      { label: 'Sulawesi Utara', type: 'province', code: '71' },
-      { label: 'Gorontalo', type: 'province', code: '75' },
-      { label: 'Sulawesi Tengah', type: 'province', code: '72' },
-      { label: 'Sulawesi Barat', type: 'province', code: '76' },
-      { label: 'Sulawesi Selatan', type: 'province', code: '73' },
-      { label: 'Sulawesi Tenggara', type: 'province', code: '74' },
-      { label: 'Maluku', type: 'province', code: '81' },
-      { label: 'Maluku Utara', type: 'province', code: '82' },
-      { label: 'Papua', type: 'province', code: '94' },
-      { label: 'Papua Tengah', type: 'province', code: '94' },
-      { label: 'Papua Pegunungan', type: 'province', code: '94' },
-      { label: 'Papua Selatan', type: 'province', code: '94' },
-      { label: 'Papua Barat', type: 'province', code: '91' },
-      { label: 'Papua Barat Daya', type: 'province', code: '91' }
+      { label: 'Kementerian Perdagangan', type: 'unit_list', units: KEMENDAG_MUTU_UNITS },
+      { label: 'Kementerian Perindustrian', type: 'unit_list', units: KEMENPERIN_UNITS },
+      { label: 'Pemerintah Provinsi (UPTD / BPSMB / Dinas Provinsi)', type: 'unit_list', units: PEMPROV_UNITS },
+      { label: 'Lainnya', type: 'manual' }
     ];
 
-    // Katalog pelatihan resmi T.A. 2027 & pengelompokan per jabatan
-    const ALL_TRAININGS = [
-      'Pelatihan Peneraan Neraca, Dacin, dan P3K Ak.1 ( 1 - 3 Februari 2027 ) - [ SELESAI SELEKSI ]',
-      'Pelatihan Peneraan TS., dan TBI P3K Ak.1 ( 1 - 3 Februari 2027 )',
-      'Pelatihan Peneraan TS., dan TBI P3K Ak.2 ( 1 - 3 Februari 2027 )',
-      'Pelatihan Pengawasan BDKT Berat dan Volume ( 1 - 3 Februari 2027 )',
-      'Pelatihan Pengawasan PU BBM ( 1 - 3 Februari 2027 )',
-      'Pelatihan Peneraan TBO Ak.1 ( 1 - 3 Februari 2027 )',
-      'Pelatihan Peneraan PU BBM Ak.1 ( 1 - 3 Februari 2027 )',
-      'Pelatihan Peneraan TBO Ak.2 ( 1 - 3 Februari 2027 )',
-      'Pelatihan Peneraan PU BBM Ak.2 ( 1 - 3 Februari 2027 )',
-      'Pelatihan Pengawasan BDKT Berat P3K ( 1 - 3 Februari 2027 )',
-      'Pelatihan Pengawasan PU BBM P3K ( 1 - 3 Februari 2027 )',
-      'Pelatihan Peneraan Timbangan Jembatan ( 1 - 3 Februari 2027 )',
-      'Pelatihan Peneraan TUM ( 1 - 3 Februari 2027 )',
-      'Pelatihan Verifikasi Besaran Massa - Anak Timbangan ( 1 - 3 Februari 2027 )',
-      'Pelatihan Verifikasi Besaran Volume - Bejana Ukur ( 1 - 3 Februari 2027 )',
-      'Pelatihan MOK ( 1 - 3 Februari 2027 )',
-      'Pelatihan Peneraan PPKL Ak.1 ( 1 - 3 Februari 2027 )',
-      'Pelatihan Peneraan PPKL Ak.2 ( 1 - 3 Februari 2027 )',
-      'Pelatihan Pengawasan TBO ( 1 - 3 Februari 2027 )'
+    // Katalog Lengkap Pelatihan Bidang Mutu (Jadwal Pembiayaan APBD/PNBP & APBN sesuai Surat Dinas)
+    // Terbuka untuk seluruh jenjang jabatan PMB dan Lainnya
+    const ALL_MUTU_TRAININGS = [
+      // Jadwal Pembiayaan APBD/PNBP (Klasikal di BPAMM, kuota min. 10 orang)
+      'Pelatihan Pengujian Biji Kopi dan Kopi Bubuk ( 27 - 29 April 2026 ) - [ Klasikal / APBD-PNBP ]',
+      'Pelatihan Pengujian Kayu Manis dan Cengkeh ( 11 - 13 Mei 2026 ) - [ Klasikal / APBD-PNBP ]',
+      'Pelatihan Pengambilan Contoh Limbah Cairan ( 10 - 12 Agustus 2026 ) - [ Klasikal / APBD-PNBP ]',
+      'Pelatihan Pengambilan Contoh AMDK ( 7 - 9 September 2026 ) - [ Klasikal / APBD-PNBP ]',
+      'Pelatihan Pengujian Crude Palm Oil ( 30 September - 2 Oktober 2026 ) - [ Klasikal / APBD-PNBP ]',
+      // Jadwal Pelatihan Bidang Mutu Lainnya (Pelatihan Teknis & Kalibrasi Lab Mutu)
+      'Pelatihan Estimasi Ketidakpastian Kalibrasi ( 2 - 5 Maret 2026 ) - [ Online / Teknis Mutu ]',
+      'Pelatihan K3 di Laboratorium ( 6 - 10 April 2026 ) - [ Online / Teknis Mutu ]',
+      'Pelatihan SNI ISO 17025:2017 tentang Sistem Manajemen Mutu Laboratorium ( 18 - 22 Mei 2026 ) - [ Online / Teknis Mutu ]',
+      'Pelatihan Kalibrasi Micrometer ( 22 - 26 Juni 2026 ) - [ Online / Teknis Mutu ]',
+      'Pelatihan Kalibrasi Gelas Ukur (Kapasitas 1000 ml dengan Metode Gravimetri) ( 20 - 24 Juli 2026 ) - [ Online / Teknis Mutu ]'
     ];
 
-    const TRAINING_CATALOG = {
-      penera: ALL_TRAININGS.filter((t) => !t.startsWith('Pelatihan Pengawasan')),
-      pengawasan: ALL_TRAININGS.filter((t) => t.startsWith('Pelatihan Pengawasan')),
-      lainnya: ALL_TRAININGS
-    };
+    // Opsi khusus di dropdown Prioritas 1: jika dipilih, kolom usulan pelatihan muncul di bagian bawah tahap Pilihan Pelatihan
+    const OPSI_PELATIHAN_LAINNYA = 'Pelatihan Lainnya';
 
     const PRIORITY_REASONS = [
-      'potensi UTTP besar',
-      'Penambahan Ruang Lingkup',
-      'SDM yang memiliki kompetensi bidang belum ada atau terbatas',
-      'Kebutuhan pemenuhan kompetensi jenjang jabatan',
-      'Persyaratan pemenuhan SDM dalam rangka DTUPTU',
-      'Persyaratan pendirian/persyaratan operasional UML',
-      'Persyaratan pengajuan pegawai berhak ( formulir peneraan )',
-      'Persyaratan pengajuan PPML ( formulir pengawasan )'
+      'Penambahan Ruang Lingkup Pengujian / Kalibrasi',
+      'SDM yang memiliki kompetensi bidang pengujian/kalibrasi belum ada atau terbatas',
+      'Kebutuhan pemenuhan kompetensi jenjang jabatan PMB',
+      'Persyaratan pemenuhan akreditasi laboratorium (SNI ISO/IEC 17025:2017)',
+      'Persyaratan pendirian / operasional unit pengujian atau sertifikasi mutu barang',
+      'Kebutuhan peningkatan layanan pengujian komoditas unggulan daerah',
+      'Pemenuhan persyaratan personel pengambil contoh / penguji / kalibrasi'
     ];
 
     const PRIORITY_REASONS_WITH_NONE = [
@@ -1344,7 +1400,6 @@
     let currentStage = 0;
     let maxUnlockedStage = 0;
     let formData = loadDraft();
-    const regencyCache = {};
     const uploadedFiles = {};
     const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB per berkas
 
@@ -1381,16 +1436,12 @@
 
     function getTrainingBranch() {
       const j = formData.jabatan || '';
-      if (j.startsWith('Penera')) {
-        return { key: 'penera', label: 'Jalur Jabatan Penera (Pelatihan Penera)', options: TRAINING_CATALOG.penera };
-      }
-      if (j.startsWith('Pengawas')) {
-        return { key: 'pengawas', label: 'Jalur Jabatan Pengawas (Pelatihan Pengawasan)', options: TRAINING_CATALOG.pengawasan };
-      }
-      if (j.startsWith('Pengamat')) {
-        return { key: 'pengamat', label: 'Jalur Jabatan Pengamat (Pelatihan Pengawasan)', options: TRAINING_CATALOG.pengawasan };
-      }
-      return { key: 'lainnya', label: 'Jalur Jabatan Lainnya (Semua Pelatihan)', options: TRAINING_CATALOG.lainnya };
+      const isPmb = j.startsWith('Penguji Mutu Barang');
+      return {
+        key: isPmb ? 'pmb' : 'lainnya',
+        label: 'Semua Pelatihan Bidang Mutu (Terbuka untuk Semua Jabatan)',
+        options: ALL_MUTU_TRAININGS
+      };
     }
 
     function renderStepper() {
@@ -1500,6 +1551,44 @@
       return group;
     }
 
+    function createTextareaField({ id, label, hint, placeholder, maxLength = 1000, rows = 4, required = false }) {
+      const group = document.createElement('div');
+      group.className = 'field-group';
+      group.dataset.fid = id;
+
+      const val = formData[id] || '';
+      group.innerHTML = `
+        <label class="field-label" for="textarea_${id}">
+          ${escapeHtml(label)} ${required ? '<span class="req-star">*</span>' : ''}
+          ${hint ? `<span class="field-subhint">(${escapeHtml(hint)})</span>` : ''}
+        </label>
+        <textarea
+          id="textarea_${id}"
+          class="form-control textarea-control"
+          rows="${rows}"
+          maxlength="${maxLength}"
+          placeholder="${escapeHtml(placeholder || '')}"
+        >${escapeHtml(val)}</textarea>
+        <div class="char-counter"><span class="char-count">${val.length}</span> / ${maxLength}</div>
+        ${required ? `
+        <div class="error-feedback">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span class="err-txt">Kolom ini wajib diisi.</span>
+        </div>` : ''}
+      `;
+
+      const textarea = group.querySelector('textarea');
+      const counter = group.querySelector('.char-count');
+      textarea.addEventListener('input', () => {
+        formData[id] = textarea.value;
+        counter.textContent = textarea.value.length;
+        saveDraft();
+        group.classList.remove('has-error');
+      });
+
+      return group;
+    }
+
     function createRadioCardsField({ id, label, hint, options, compact = false, onChange }) {
       const group = document.createElement('div');
       group.className = 'field-group';
@@ -1582,63 +1671,81 @@
       return group;
     }
 
-    async function loadRegencies(provinceCode, containerEl) {
+    function renderNamaUnitKerja(slotEl) {
+      slotEl.innerHTML = '';
       const inst = formData.instansi_induk;
       if (!inst) return;
       const meta = INSTITUTIONS.find((i) => i.label === inst);
-      if (!meta || meta.type === 'none') {
-        containerEl.innerHTML = '';
-        return;
-      }
+      if (!meta) return;
 
-      if (meta.type === 'kemendag') {
-        containerEl.innerHTML = '';
-        containerEl.appendChild(createSelectField({
+      const isUnitDropdown = meta.type === 'unit_list' || meta.type === 'unit_list_optional';
+      const shouldShow = !isUnitDropdown || formData.sub_unit_daerah === 'Lainnya';
+      if (!shouldShow) return;
+
+      slotEl.appendChild(createTextField({
+        id: 'nama_unit_kerja',
+        label: 'Nama Unit Kerja',
+        exampleHtml: '<div style="display:flex; gap:6px; flex-wrap:wrap;"><span>Contoh Penamaan :</span><span>Balai Pengujian Mutu Barang Kementerian Perdagangan<br/>UPTD BPSMB Disperindag Provinsi Jawa Barat / BSPJI Surabaya</span></div>',
+        placeholder: 'Masukkan nama lengkap unit kerja / balai / laboratorium',
+        iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>',
+        validator: (v) => v.trim().length >= 3,
+        validMsg: 'Nama unit kerja tercatat.'
+      }));
+      notifyParentHeight();
+    }
+
+    function renderSubInstansi(slotEl, unitNameSlotEl) {
+      slotEl.innerHTML = '';
+      if (unitNameSlotEl) unitNameSlotEl.innerHTML = '';
+      const inst = formData.instansi_induk;
+      if (!inst) return;
+      const meta = INSTITUTIONS.find((i) => i.label === inst);
+      if (!meta) return;
+
+      if (meta.type === 'unit_list' || meta.type === 'unit_list_optional') {
+        const unitNames = [
+          ...meta.units.map((u) => u.name),
+          'Lainnya'
+        ];
+        slotEl.appendChild(createSelectField({
           id: 'sub_unit_daerah',
-          label: 'Unit Kerja di Kementerian Perdagangan',
-          options: KEMENDAG_UNITS,
-          placeholder: 'Pilih unit kerja Kemendag...'
-        }));
-        notifyParentHeight();
-        return;
-      }
-
-      if (meta.type === 'province') {
-        containerEl.innerHTML = '<div class="field-subhint">Memuat daftar Kabupaten/Kota...</div>';
-        let list = regencyCache[provinceCode];
-        if (!list) {
-          try {
-            const resp = await fetch(`https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${provinceCode}.json`);
-            if (resp.ok) {
-              const json = await resp.json();
-              list = json.map((item) => item.name.replace(/^KABUPATEN /i, 'Kab. ').replace(/^KOTA /i, 'Kota '));
-              regencyCache[provinceCode] = list;
+          label: `Unit Kerja Terdaftar (${inst})`,
+          hint: 'Sesuai Data Unit Bidang Mutu',
+          options: unitNames,
+          placeholder: 'Pilih unit kerja...',
+          onChange: (selectedName) => {
+            if (selectedName !== 'Lainnya') {
+              delete formData.nama_unit_kerja;
+              saveDraft();
             }
-          } catch (e) {
-            list = null;
+            if (unitNameSlotEl) renderNamaUnitKerja(unitNameSlotEl);
+            notifyParentHeight();
           }
-        }
-
-        containerEl.innerHTML = '';
-        if (list && list.length > 0) {
-          containerEl.appendChild(createSelectField({
-            id: 'sub_unit_daerah',
-            label: `Kabupaten / Kota (${inst})`,
-            options: list,
-            placeholder: `Pilih Kabupaten/Kota di ${inst}...`
-          }));
-        } else {
-          containerEl.appendChild(createTextField({
-            id: 'sub_unit_daerah',
-            label: `Kabupaten / Kota (${inst})`,
-            hint: 'Ketik nama Kabupaten/Kota Anda',
-            placeholder: 'Contoh: Kab. Bandung / Kota Surabaya',
-            iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-            validMsg: 'Kabupaten/Kota tercatat.'
-          }));
-        }
-        notifyParentHeight();
+        }));
+      } else if (meta.type === 'kabkota') {
+        slotEl.appendChild(createTextField({
+          id: 'sub_unit_daerah',
+          label: 'Pemerintah Kabupaten / Kota',
+          hint: 'Sebutkan Kabupaten/Kota dan Provinsi',
+          placeholder: 'Contoh: Kab. Bandung Barat, Provinsi Jawa Barat',
+          iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+          validator: (v) => v.trim().length >= 3,
+          validMsg: 'Kabupaten/Kota tercatat.'
+        }));
+      } else if (meta.type === 'manual') {
+        slotEl.appendChild(createTextField({
+          id: 'sub_unit_daerah',
+          label: 'Nama Instansi / Lembaga Induk',
+          hint: 'Jika tidak tercantum dalam pilihan',
+          placeholder: 'Sebutkan nama kementerian / lembaga / instansi Anda',
+          iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/></svg>',
+          validator: (v) => v.trim().length >= 3,
+          validMsg: 'Nama instansi tercatat.'
+        }));
       }
+
+      if (unitNameSlotEl) renderNamaUnitKerja(unitNameSlotEl);
+      notifyParentHeight();
     }
 
     function createDisclaimerBox() {
@@ -1655,15 +1762,41 @@
               <line x1="12" y1="17" x2="12.01" y2="17"></line>
             </svg>
           </span>
-          <span>Disclaimer Perlindungan Data Pribadi</span>
+          <span>Disclaimer Perlindungan Data Pribadi &amp; Ketentuan Pembiayaan</span>
         </div>
         <div>
-          Data pribadi yang Anda berikan (termasuk nama, NIP, alamat, email, nomor telepon, dan dokumen pendukung) akan kami gunakan
-          <strong>hanya untuk keperluan administrasi, verifikasi, dan pelaksanaan pelatihan bidang metrologi T.A. 2027</strong>.
-          Data Anda dilindungi kerahasiaannya sesuai dengan peraturan perundang-undangan yang berlaku. Kami tidak akan membagikan data pribadi Anda kepada pihak ketiga tanpa persetujuan Anda, kecuali diwajibkan oleh hukum. Dengan mengirimkan formulir ini, Anda menyetujui pengumpulan dan penggunaan data pribadi Anda untuk tujuan tersebut.
+          Data pribadi yang Anda berikan (termasuk nama, NIP, tempat/tanggal lahir, email, nomor WhatsApp, dan dokumen pendukung) akan kami gunakan
+          <strong>hanya untuk keperluan administrasi, verifikasi, dan pelaksanaan pelatihan bidang mutu (skema pembiayaan berbayar / PNBP &amp; APBN)</strong>.
+          Pembiayaan skema PNBP mengacu pada PP Nomor 50 Tahun 2023 dan PMK Nomor 140 Tahun 2023. Data Anda dilindungi kerahasiaannya sesuai peraturan perundang-undangan yang berlaku dan tidak dibagikan kepada pihak ketiga tanpa persetujuan Anda, kecuali diwajibkan oleh hukum.
         </div>
       `;
       return box;
+    }
+
+    function createConsentCheckbox({ id, text }) {
+      const group = document.createElement('div');
+      group.className = 'field-group';
+      group.dataset.fid = id;
+      const checked = Boolean(formData[id]);
+
+      group.innerHTML = `
+        <label class="consent-item ${checked ? 'is-checked' : ''}">
+          <input type="checkbox" ${checked ? 'checked' : ''} />
+          <span>${escapeHtml(text)} <span class="req-star">*</span></span>
+        </label>
+        <div class="error-feedback">
+          <span class="err-txt">Anda harus mencentang pernyataan persetujuan ini.</span>
+        </div>
+      `;
+      const cb = group.querySelector('input');
+      const lbl = group.querySelector('.consent-item');
+      cb.addEventListener('change', () => {
+        formData[id] = cb.checked;
+        saveDraft();
+        lbl.classList.toggle('is-checked', cb.checked);
+        group.classList.remove('has-error');
+      });
+      return group;
     }
 
     function renderStageFields() {
@@ -1671,8 +1804,7 @@
       container.innerHTML = '';
 
       if (currentStage === 0) {
-        // Tahap 1: Disclaimer + Identitas Peserta
-        container.appendChild(createDisclaimerBox());
+        // Tahap 1: Disclaimer + Pernyataan Berbayar + Identitas Peserta
 
         container.appendChild(createTextField({
           id: 'nama_lengkap',
@@ -1715,7 +1847,7 @@
 
         container.appendChild(createRadioCardsField({
           id: 'status_kepegawaian',
-          label: 'Status Kepegawaian',
+          label: 'Status Kepegawaian (ASN)',
           options: [
             {
               value: 'PNS',
@@ -1729,13 +1861,12 @@
             }
           ],
           onChange: () => {
-            // Reset pangkat jika berpindah PNS <-> PPPK
             delete formData.pangkat_golongan;
             saveDraft();
           }
         }));
       } else if (currentStage === 1) {
-        // Tahap 2: Profil Kepegawaian (Percabangan PNS vs PPPK & Jabatan Lainnya)
+        // Tahap 2: Profil Kepegawaian (Jenjang Jabatan PMB)
         const isPPPK = formData.status_kepegawaian === 'PPPK';
         const rankOptions = isPPPK ? PPPK_RANKS : PNS_RANKS;
 
@@ -1756,12 +1887,14 @@
         const customJabatanSlot = document.createElement('div');
         container.appendChild(createSelectField({
           id: 'jabatan',
-          label: 'Jabatan',
-          options: JABATAN_OPTIONS,
+          label: 'Jabatan (Jenjang Jabatan PMB)',
+          options: JABATAN_PMB_OPTIONS,
           placeholder: 'Pilih Jabatan Anda...',
           onChange: (val) => {
-            ['prioritas_1', 'alasan_1', 'prioritas_2', 'alasan_2', 'prioritas_3', 'alasan_3'].forEach((k) => delete formData[k]);
             if (val !== 'Lainnya') delete formData.jabatan_lainnya;
+            if (val.startsWith('Penguji Mutu Barang') && formData.alasan_1 === 'Tidak Ada') {
+              delete formData.alasan_1;
+            }
             saveDraft();
             renderCustomJabatan(val, customJabatanSlot);
             notifyParentHeight();
@@ -1769,20 +1902,8 @@
         }));
         container.appendChild(customJabatanSlot);
         renderCustomJabatan(formData.jabatan, customJabatanSlot);
-
-        container.appendChild(createRadioCardsField({
-          id: 'pegawai_berhak',
-          label: 'Apakah Anda Pegawai Berhak?',
-          options: ['Ya', 'Tidak']
-        }));
-
-        container.appendChild(createRadioCardsField({
-          id: 'pengawas_metrologi',
-          label: 'Apakah Anda Petugas Pengawas Metrologi Legal?',
-          options: ['Ya', 'Tidak']
-        }));
       } else if (currentStage === 2) {
-        // Tahap 3: Informasi Instansi & Kontak
+        // Tahap 3: Informasi Instansi & Kontak (mengacu DATA UNIT & Sheet1)
         container.appendChild(createTextField({
           id: 'no_hp',
           label: 'Nomor WhatsApp',
@@ -1806,75 +1927,74 @@
         }));
 
         const subRegionSlot = document.createElement('div');
+        const unitNameSlot = document.createElement('div');
         container.appendChild(createSelectField({
           id: 'instansi_induk',
-          label: 'Kementerian/Lembaga/Pemerintah Kabupaten/Kota yang menaungi unit kerja Anda',
+          label: 'Kementerian / Lembaga / Pemerintah Daerah yang menaungi unit kerja Anda',
           options: INSTITUTIONS.map((i) => i.label),
-          placeholder: 'Pilih Kementerian / Provinsi...',
-          onChange: (val) => {
+          placeholder: 'Pilih Kementerian / PemProv / Kab-Kota...',
+          onChange: () => {
             delete formData.sub_unit_daerah;
+            delete formData.nama_unit_kerja;
             saveDraft();
-            const meta = INSTITUTIONS.find((i) => i.label === val);
-            loadRegencies(meta?.code, subRegionSlot);
+            renderSubInstansi(subRegionSlot, unitNameSlot);
           }
         }));
         container.appendChild(subRegionSlot);
+        container.appendChild(unitNameSlot);
         if (formData.instansi_induk) {
-          const meta = INSTITUTIONS.find((i) => i.label === formData.instansi_induk);
-          loadRegencies(meta?.code, subRegionSlot);
+          renderSubInstansi(subRegionSlot, unitNameSlot);
         }
-
-        container.appendChild(createTextField({
-          id: 'nama_unit_kerja',
-          label: 'Nama Unit Kerja',
-          exampleHtml: '<div style="display:flex; gap:6px; flex-wrap:wrap;"><span>Contoh Penamaan :</span><span>1. UPTD Metrologi Legal Dinas Perdagangan Kota Bandung<br/>2. Bidang Metrologi Dinas Perindustrian dan Perdagangan Kota Pagar Alam</span></div>',
-          placeholder: 'Nama Unit Kerja',
-          iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>',
-          validator: (v) => v.trim().length >= 3,
-          validMsg: 'Nama unit kerja tercatat.'
-        }));
 
         container.appendChild(createTextField({
           id: 'email_unit_kerja',
           label: 'Email Unit Kerja',
           type: 'email',
-          placeholder: 'metrologi@daerah.go.id',
+          placeholder: 'bpsmb@daerah.go.id',
           iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>',
           validator: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
           validMsg: 'Email unit kerja valid.'
         }));
       } else if (currentStage === 3) {
-        // Tahap 4: Pilihan Pelatihan (Cabang berdasarkan Jabatan)
+        // Tahap 4: Pilihan Pelatihan Bidang Mutu (Semua Jabatan & Semua Pelatihan)
         const branch = getTrainingBranch();
         const badge = document.createElement('div');
         badge.className = 'branch-banner';
         badge.innerHTML = `
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          <span>Menampilkan pilihan pelatihan untuk: <strong>${escapeHtml(branch.label)}</strong> (${escapeHtml(formData.jabatan || '-')})</span>
+          <div>
+            Menampilkan pilihan pelatihan untuk: <strong>${escapeHtml(branch.label)}</strong> (Jabatan Anda: <strong>${escapeHtml(formData.jabatan === 'Lainnya' ? (formData.jabatan_lainnya || 'Lainnya') : (formData.jabatan || '-'))}</strong>).<br/>
+          </div>
         `;
         container.appendChild(badge);
+
+        // Slot untuk alasan prioritas 1 dan kolom usulan (usulan selalu berada paling bawah)
+        const p1ReasonSlot = document.createElement('div');
+        const usulanSlot = document.createElement('div');
 
         container.appendChild(createSelectField({
           id: 'prioritas_1',
           label: 'Prioritas 1: Pelatihan yang akan diikuti',
-          options: branch.options,
+          options: [...branch.options, OPSI_PELATIHAN_LAINNYA],
           required: true,
-          placeholder: 'Pilih pelatihan prioritas 1...'
+          placeholder: 'Pilih pelatihan prioritas 1...',
+          onChange: (val) => {
+            if (!val) delete formData.alasan_1;
+            if (val !== OPSI_PELATIHAN_LAINNYA) delete formData.usulan_pelatihan;
+            saveDraft();
+            renderOptionalReason(1, val, p1ReasonSlot);
+            renderUsulanPelatihan(val, usulanSlot);
+            notifyParentHeight();
+          }
         }));
-
-        container.appendChild(createSelectField({
-          id: 'alasan_1',
-          label: 'Alasan memilih pelatihan tersebut sebagai prioritas 1',
-          options: branch.key === 'penera' ? PRIORITY_REASONS : PRIORITY_REASONS_WITH_NONE,
-          required: true,
-          placeholder: 'Pilih alasan prioritas 1...'
-        }));
+        container.appendChild(p1ReasonSlot);
+        renderOptionalReason(1, formData.prioritas_1, p1ReasonSlot);
 
         const p2ReasonSlot = document.createElement('div');
         container.appendChild(createSelectField({
           id: 'prioritas_2',
           label: 'Prioritas 2: Pelatihan yang akan diikuti',
-          hint: 'Opsional — jika memilih lebih dari 1 pelatihan di tahun 2027',
+          hint: 'Opsional — jika memilih lebih dari 1 pelatihan',
           options: branch.options,
           required: false,
           placeholder: 'Tidak memilih / Pilih pelatihan prioritas 2...',
@@ -1891,7 +2011,7 @@
         container.appendChild(createSelectField({
           id: 'prioritas_3',
           label: 'Prioritas 3: Pelatihan yang akan diikuti',
-          hint: 'Opsional — jika memilih lebih dari 2 pelatihan di tahun 2027',
+          hint: 'Opsional — jika memilih lebih dari 2 pelatihan',
           options: branch.options,
           required: false,
           placeholder: 'Tidak memilih / Pilih pelatihan prioritas 3...',
@@ -1903,6 +2023,10 @@
         }));
         container.appendChild(p3ReasonSlot);
         renderOptionalReason(3, formData.prioritas_3, p3ReasonSlot);
+
+        // Usulan Pelatihan Lainnya: paling bawah, hanya muncul jika Prioritas 1 = "Pelatihan Lainnya"
+        container.appendChild(usulanSlot);
+        renderUsulanPelatihan(formData.prioritas_1, usulanSlot);
       } else if (currentStage === 4) {
         // Tahap 5: Unggah Berkas Pendaftaran
         const infoBanner = document.createElement('div');
@@ -1967,9 +2091,7 @@
             rows: [
               ['Pangkat/Golongan Ruang', formData.pangkat_golongan],
               ['Pendidikan Terakhir', formData.pendidikan],
-              ['Jabatan', formData.jabatan === 'Lainnya' ? `Lainnya (${formData.jabatan_lainnya || '-'})` : formData.jabatan],
-              ['Pegawai Berhak', formData.pegawai_berhak],
-              ['Petugas Pengawas Metrologi Legal', formData.pengawas_metrologi]
+              ['Jabatan (Jenjang PMB)', formData.jabatan === 'Lainnya' ? `Lainnya (${formData.jabatan_lainnya || '-'})` : formData.jabatan]
             ]
           },
           {
@@ -1978,20 +2100,23 @@
             rows: [
               ['Nomor WhatsApp', formData.no_hp],
               ['Email Pribadi', formData.email_pribadi],
-              ['Instansi/Provinsi Menaungi', formData.instansi_induk],
-              ['Kabupaten/Kota / Unit Kemendag', formData.sub_unit_daerah || '-'],
-              ['Nama Unit Kerja', formData.nama_unit_kerja],
+              ['Naungan Instansi', formData.instansi_induk],
+              ['Unit Kerja Terdaftar / Wilayah', formData.sub_unit_daerah || '-'],
+              ...(formData.nama_unit_kerja ? [['Nama Unit Kerja', formData.nama_unit_kerja]] : []),
               ['Email Unit Kerja', formData.email_unit_kerja]
             ]
           },
           {
-            title: '4. Pilihan Pelatihan T.A. 2027',
+            title: '4. Pilihan Pelatihan Bidang Mutu',
             stepIdx: 3,
             rows: [
               ['Prioritas 1', formData.prioritas_1],
-              ['Alasan Prioritas 1', formData.alasan_1],
+              ['Alasan Prioritas 1', formData.alasan_1 || '-'],
               ['Prioritas 2', formData.prioritas_2 || 'Tidak dipilih'],
-              ['Prioritas 3', formData.prioritas_3 || 'Tidak dipilih']
+              ['Alasan Prioritas 2', formData.prioritas_2 ? (formData.alasan_2 || '-') : '-'],
+              ['Prioritas 3', formData.prioritas_3 || 'Tidak dipilih'],
+              ['Alasan Prioritas 3', formData.prioritas_3 ? (formData.alasan_3 || '-') : '-'],
+              ...(formData.prioritas_1 === OPSI_PELATIHAN_LAINNYA ? [['Usulan Pelatihan Lainnya', formData.usulan_pelatihan || '-']] : [])
             ]
           },
           {
@@ -2033,6 +2158,8 @@
           container.appendChild(box);
         });
 
+        container.appendChild(createDisclaimerBox());
+
         const consents = [
           {
             id: 'setuju_privasi',
@@ -2041,29 +2168,7 @@
         ];
 
         consents.forEach((c) => {
-          const group = document.createElement('div');
-          group.className = 'field-group';
-          group.dataset.fid = c.id;
-          const checked = Boolean(formData[c.id]);
-
-          group.innerHTML = `
-            <label class="consent-item ${checked ? 'is-checked' : ''}">
-              <input type="checkbox" ${checked ? 'checked' : ''} />
-              <span>${escapeHtml(c.text)} <span class="req-star">*</span></span>
-            </label>
-            <div class="error-feedback">
-              <span class="err-txt">Anda harus mencentang pernyataan persetujuan ini.</span>
-            </div>
-          `;
-          const cb = group.querySelector('input');
-          const lbl = group.querySelector('.consent-item');
-          cb.addEventListener('change', () => {
-            formData[c.id] = cb.checked;
-            saveDraft();
-            lbl.classList.toggle('is-checked', cb.checked);
-            group.classList.remove('has-error');
-          });
-          container.appendChild(group);
+          container.appendChild(createConsentCheckbox(c));
         });
       }
     }
@@ -2086,12 +2191,32 @@
     function renderOptionalReason(num, priorityVal, slotEl) {
       slotEl.innerHTML = '';
       if (priorityVal) {
+        // Prioritas 1 mengikuti cabang jabatan (PMB tidak punya opsi "Tidak Ada")
+        const reasonOptions = (num === 1 && getTrainingBranch().key === 'pmb')
+          ? PRIORITY_REASONS
+          : PRIORITY_REASONS_WITH_NONE;
+        // Jika Prioritas 1 = "Pelatihan Lainnya", alasan tidak wajib diisi
+        const isLainnya = num === 1 && priorityVal === OPSI_PELATIHAN_LAINNYA;
         slotEl.appendChild(createSelectField({
           id: `alasan_${num}`,
           label: `Alasan memilih pelatihan tersebut sebagai prioritas ${num}`,
-          options: PRIORITY_REASONS_WITH_NONE,
-          required: true,
+          hint: isLainnya ? 'Opsional' : '',
+          options: reasonOptions,
+          required: !isLainnya,
           placeholder: `Pilih alasan prioritas ${num}...`
+        }));
+      }
+    }
+
+    function renderUsulanPelatihan(priorityVal, slotEl) {
+      slotEl.innerHTML = '';
+      if (priorityVal === OPSI_PELATIHAN_LAINNYA) {
+        slotEl.appendChild(createTextareaField({
+          id: 'usulan_pelatihan',
+          label: 'Usulan Pelatihan Lainnya',
+          placeholder: 'Tuliskan usulan topik atau jenis pelatihan bidang yang Anda butuhkan, beserta alasannya...',
+          maxLength: 1000,
+          required: true
         }));
       }
     }
@@ -2241,6 +2366,7 @@
       };
 
       if (currentStage === 0) {
+        if (!formData.setuju_berbayar) markError('setuju_berbayar', 'Anda harus menyetujui pernyataan pelatihan berbayar terlebih dahulu.');
         if (!(formData.nama_lengkap || '').trim()) markError('nama_lengkap', 'Nama lengkap beserta gelar wajib diisi.');
         if (!/^\d{18}$/.test(formData.nip || '')) markError('nip', 'NIP harus terdiri dari 18 digit angka.');
         if (!formData.jenis_kelamin) markError('jenis_kelamin');
@@ -2253,23 +2379,29 @@
         if (formData.jabatan === 'Lainnya' && !(formData.jabatan_lainnya || '').trim()) {
           markError('jabatan_lainnya', 'Sebutkan nama jabatan Anda.');
         }
-        if (!formData.pegawai_berhak) markError('pegawai_berhak');
-        if (!formData.pengawas_metrologi) markError('pengawas_metrologi');
       } else if (currentStage === 2) {
         if (!/^0?\d{9,14}$/.test(formData.no_hp || '')) markError('no_hp', 'Masukkan nomor WhatsApp yang valid (9-15 digit).');
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((formData.email_pribadi || '').trim())) markError('email_pribadi', 'Format email pribadi tidak valid.');
         if (!formData.instansi_induk) markError('instansi_induk');
-        const meta = INSTITUTIONS.find((i) => i.label === formData.instansi_induk);
-        if (meta && meta.type !== 'none' && !(formData.sub_unit_daerah || '').trim()) {
-          markError('sub_unit_daerah', 'Pilih atau isi unit kerja / Kabupaten / Kota.');
+        const instMeta = INSTITUTIONS.find((i) => i.label === formData.instansi_induk);
+        const isUnitDropdown = instMeta && (instMeta.type === 'unit_list' || instMeta.type === 'unit_list_optional');
+        const needsNamaUnit = instMeta && (!isUnitDropdown || formData.sub_unit_daerah === 'Lainnya');
+        if (formData.instansi_induk && !(formData.sub_unit_daerah || '').trim()) {
+          markError('sub_unit_daerah', 'Pilih atau isi unit terdaftar / instansi / kabupaten-kota.');
         }
-        if (!(formData.nama_unit_kerja || '').trim()) markError('nama_unit_kerja', 'Nama unit kerja wajib diisi.');
+        if (needsNamaUnit && !(formData.nama_unit_kerja || '').trim()) {
+          markError('nama_unit_kerja', 'Nama unit kerja wajib diisi.');
+        }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((formData.email_unit_kerja || '').trim())) markError('email_unit_kerja', 'Format email unit kerja tidak valid.');
       } else if (currentStage === 3) {
+        // Prioritas 1 wajib; alasan Prioritas 1 wajib kecuali jika memilih "Pelatihan Lainnya"
         if (!formData.prioritas_1) markError('prioritas_1');
-        if (!formData.alasan_1) markError('alasan_1');
+        if (formData.prioritas_1 && formData.prioritas_1 !== OPSI_PELATIHAN_LAINNYA && !formData.alasan_1) markError('alasan_1');
         if (formData.prioritas_2 && !formData.alasan_2) markError('alasan_2');
         if (formData.prioritas_3 && !formData.alasan_3) markError('alasan_3');
+        if (formData.prioritas_1 === OPSI_PELATIHAN_LAINNYA && !(formData.usulan_pelatihan || '').trim()) {
+          markError('usulan_pelatihan', 'Tuliskan usulan pelatihan Anda.');
+        }
       } else if (currentStage === 4) {
         if (!uploadedFiles.disposisi) markError('disposisi', 'Berkas Disposisi Pimpinan (PDF) wajib diunggah.');
         if (!formData.opsi_pas_foto) markError('opsi_pas_foto');
@@ -2320,6 +2452,11 @@
         return;
       }
 
+      // Pastikan usulan lama (dari draf sebelumnya) tidak ikut terkirim jika Prioritas 1 bukan "Pelatihan Lainnya"
+      if (formData.prioritas_1 !== OPSI_PELATIHAN_LAINNYA) {
+        delete formData.usulan_pelatihan;
+      }
+
       const btnNext = document.getElementById('btnNext');
       const completeSubmit = () => {
         localStorage.removeItem(PORTAL_CONFIG.storageKey);
@@ -2331,8 +2468,8 @@
               </svg>
             </div>
             <h2 style="margin:0 0 8px; color:var(--navy-950); font-size:20px;">Pendaftaran Berhasil Dikirim</h2>
-            <p style="margin:0 0 22px; color:var(--text-muted); font-size:14px; max-width:500px; margin-inline:auto;">
-              Terima kasih, <strong>${escapeHtml(formData.nama_lengkap || 'Peserta')}</strong>. Pendaftaran Pelatihan Bidang Metrologi T.A. 2027 Anda telah tercatat.
+            <p style="margin:0 0 22px; color:var(--text-muted); font-size:14px; max-width:520px; margin-inline:auto;">
+              Terima kasih, <strong>${escapeHtml(formData.nama_lengkap || 'Peserta')}</strong>. Pendaftaran Pelatihan Bidang Mutu (Skema Berbayar / PNBP &amp; APBD) Anda telah tercatat.
             </p>
             <button type="button" class="btn btn-next" onclick="location.reload()">Buat Pendaftaran Baru</button>
           </div>
