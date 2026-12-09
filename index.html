@@ -1804,9 +1804,8 @@
       container.innerHTML = '';
 
       if (currentStage === 0) {
-        // Tahap 1: Disclaimer + Pernyataan Berbayar + Identitas Peserta
+        // Tahap 1: Disclaimer + Identitas Peserta
         container.appendChild(createDisclaimerBox());
-        }));
 
         container.appendChild(createTextField({
           id: 'nama_lengkap',
@@ -2355,10 +2354,19 @@
       }
     }
 
+    function validateStage() {
+      let valid = true;
+      const markError = (fid, msg) => {
+        valid = false;
+        const g = document.querySelector(`[data-fid="${fid}"]`);
+        if (g) {
+          g.classList.add('has-error');
+          const txt = g.querySelector('.err-txt');
+          if (txt && msg) txt.textContent = msg;
+        }
       };
 
       if (currentStage === 0) {
-        if (!formData.setuju_berbayar) markError('setuju_berbayar', 'Anda harus menyetujui pernyataan pelatihan berbayar terlebih dahulu.');
         if (!(formData.nama_lengkap || '').trim()) markError('nama_lengkap', 'Nama lengkap beserta gelar wajib diisi.');
         if (!/^\d{18}$/.test(formData.nip || '')) markError('nip', 'NIP harus terdiri dari 18 digit angka.');
         if (!formData.jenis_kelamin) markError('jenis_kelamin');
@@ -2401,7 +2409,6 @@
           markError('pas_foto', 'File Pas Foto 4x6 (JPG) wajib diunggah.');
         }
       } else if (currentStage === 5) {
-        if (!formData.setuju_kebenaran) markError('setuju_kebenaran');
         if (!formData.setuju_privasi) markError('setuju_privasi');
       }
 
