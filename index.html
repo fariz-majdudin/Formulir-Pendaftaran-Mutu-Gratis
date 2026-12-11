@@ -2680,6 +2680,12 @@
       const btnNext = document.getElementById('btnNext');
       const completeSubmit = () => {
         localStorage.removeItem(PORTAL_CONFIG.storageKey);
+
+        const portalUrl = (PORTAL_CONFIG.portalUtamaUrl || '').trim();
+        const portalLinkHtml = /^https?:\/\//i.test(portalUrl)
+          ? `<a class="btn btn-portal" href="${escapeHtml(portalUrl)}" target="_top" rel="noopener">&larr; Kembali ke Portal Utama</a>`
+          : '';
+
         document.getElementById('mainCard').innerHTML = `
           <div style="text-align:center; padding: 36px 16px;">
             <div style="width:64px; height:64px; margin:0 auto 16px; border-radius:50%; background:#dcfce7; color:#15803d; display:flex; align-items:center; justify-content:center;">
@@ -2691,7 +2697,10 @@
             <p style="margin:0 0 22px; color:var(--text-muted); font-size:14px; max-width:520px; margin-inline:auto;">
               Terima kasih, <strong>${escapeHtml(formData.nama_lengkap || 'Peserta')}</strong>. Pendaftaran Pelatihan Bidang Mutu (Skema Berbayar / PNBP &amp; APBD) Anda telah tercatat.
             </p>
-            <button type="button" class="btn btn-next" onclick="location.reload()">Buat Pendaftaran Baru</button>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-next" onclick="location.reload()">Buat Pendaftaran Baru</button>
+              ${portalLinkHtml}
+            </div>
           </div>
         `;
         notifyParentHeight();
