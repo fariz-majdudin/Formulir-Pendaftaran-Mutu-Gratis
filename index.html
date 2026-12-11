@@ -1450,25 +1450,16 @@
       { label: 'Lainnya', type: 'manual' }
     ];
 
-    // Katalog Lengkap Pelatihan Bidang Mutu (Jadwal Pembiayaan APBD/PNBP & APBN sesuai Surat Dinas)
-    // Terbuka untuk seluruh jenjang jabatan PMB dan Lainnya
+    // Katalog Pelatihan Bidang Mutu T.A. 2027 (terbuka untuk seluruh jenjang jabatan PMB dan Lainnya)
     const ALL_MUTU_TRAININGS = [
-      // Jadwal Pembiayaan APBD/PNBP (Klasikal di BPAMM, kuota min. 10 orang)
-      'Pelatihan Pengujian Biji Kopi dan Kopi Bubuk ( 27 - 29 April 2026 ) - [ Klasikal / APBD-PNBP ]',
-      'Pelatihan Pengujian Kayu Manis dan Cengkeh ( 11 - 13 Mei 2026 ) - [ Klasikal / APBD-PNBP ]',
-      'Pelatihan Pengambilan Contoh Limbah Cairan ( 10 - 12 Agustus 2026 ) - [ Klasikal / APBD-PNBP ]',
-      'Pelatihan Pengambilan Contoh AMDK ( 7 - 9 September 2026 ) - [ Klasikal / APBD-PNBP ]',
-      'Pelatihan Pengujian Crude Palm Oil ( 30 September - 2 Oktober 2026 ) - [ Klasikal / APBD-PNBP ]',
-      // Jadwal Pelatihan Bidang Mutu Lainnya (Pelatihan Teknis & Kalibrasi Lab Mutu)
-      'Pelatihan Estimasi Ketidakpastian Kalibrasi ( 2 - 5 Maret 2026 ) - [ Online / Teknis Mutu ]',
-      'Pelatihan K3 di Laboratorium ( 6 - 10 April 2026 ) - [ Online / Teknis Mutu ]',
-      'Pelatihan SNI ISO 17025:2017 tentang Sistem Manajemen Mutu Laboratorium ( 18 - 22 Mei 2026 ) - [ Online / Teknis Mutu ]',
-      'Pelatihan Kalibrasi Micrometer ( 22 - 26 Juni 2026 ) - [ Online / Teknis Mutu ]',
-      'Pelatihan Kalibrasi Gelas Ukur (Kapasitas 1000 ml dengan Metode Gravimetri) ( 20 - 24 Juli 2026 ) - [ Online / Teknis Mutu ]'
+      'Pelatihan Organoleptik ( 3 - 5 Mei dan 10 - 12 Mei 2027 ) - [ Blended Learning ]',
+      'Pelatihan Pengujian AMDK dengan Parameter Nitrat, Nitrit dengan Menggunakan AAS ( 2 - 4 Juni dan 7 - 9 Juni 2027 ) - [ Blended Learning ]',
+      'Pelatihan PC Produk Peralatan Listrik Rumah Tangga (Alat Pemanas Air) ( 26 - 28 Januari dan 1 - 2 Februari 2027 ) - [ Blended Learning ]',
+      'Pelatihan Jaminan Mutu Hasil Pengujian ( 5 - 9 April 2027 ) - [ Fully Online ]',
+      'Pelatihan Verifikasi Hasil Pengujian ( 2 - 4 Juni dan 7 - 9 Juni 2027 ) - [ Fully Online ]',
+      'Pelatihan Estimasi Ketidakpastian Hasil Pengujian ( 12 - 16 Juli 2027 ) - [ Fully Online ]',
+      'Pelatihan Pengambilan Contoh ( 20, 23 - 27 Agustus 2027 ) - [ Fully Online ]'
     ];
-
-    // Opsi khusus di dropdown Prioritas 1: jika dipilih, kolom usulan pelatihan muncul di bagian bawah tahap Pilihan Pelatihan
-    const OPSI_PELATIHAN_LAINNYA = 'Pelatihan Lainnya';
 
     const PRIORITY_REASONS = [
       'Penambahan Ruang Lingkup Pengujian / Kalibrasi',
@@ -1523,7 +1514,16 @@
     function loadDraft() {
       try {
         const raw = localStorage.getItem(PORTAL_CONFIG.storageKey);
-        return raw ? JSON.parse(raw) : {};
+        const data = raw ? JSON.parse(raw) : {};
+        // Bersihkan draf lama: buang usulan & pilihan pelatihan yang tidak ada di katalog terbaru
+        delete data.usulan_pelatihan;
+        ['prioritas_1', 'prioritas_2', 'prioritas_3'].forEach((k) => {
+          if (data[k] && !ALL_MUTU_TRAININGS.includes(data[k])) {
+            delete data[k];
+            delete data[k.replace('prioritas_', 'alasan_')];
+          }
+        });
+        return data;
       } catch (e) {
         return {};
       }
@@ -2136,23 +2136,20 @@
         `;
         container.appendChild(badge);
 
-        // Slot untuk alasan prioritas 1 dan kolom usulan (usulan selalu berada paling bawah)
+        // Slot untuk alasan prioritas 1 dan pertanyaan lanjutan
         const p1ReasonSlot = document.createElement('div');
-        const usulanSlot = document.createElement('div');
         const followupSlot = document.createElement('div');
 
         container.appendChild(createSelectField({
           id: 'prioritas_1',
           label: 'Prioritas 1: Pelatihan yang akan diikuti',
-          options: [...branch.options, OPSI_PELATIHAN_LAINNYA],
+          options: branch.options,
           required: true,
           placeholder: 'Pilih pelatihan prioritas 1...',
           onChange: (val) => {
             if (!val) delete formData.alasan_1;
-            if (val !== OPSI_PELATIHAN_LAINNYA) delete formData.usulan_pelatihan;
             saveDraft();
             renderOptionalReason(1, val, p1ReasonSlot);
-            renderUsulanPelatihan(val, usulanSlot);
             renderTrainingFollowups(followupSlot);
             notifyParentHeight();
           }
@@ -2199,10 +2196,6 @@
         // Pertanyaan lanjutan kondisional (PUBBM / TBO) — otomatis muncul bila pelatihan terpilih cocok
         container.appendChild(followupSlot);
         renderTrainingFollowups(followupSlot);
-
-        // Usulan Pelatihan Lainnya: paling bawah, hanya muncul jika Prioritas 1 = "Pelatihan Lainnya"
-        container.appendChild(usulanSlot);
-        renderUsulanPelatihan(formData.prioritas_1, usulanSlot);
       } else if (currentStage === 4) {
         // Tahap 5: Unggah Berkas Pendaftaran
         const infoBanner = document.createElement('div');
@@ -2256,8 +2249,7 @@
           ['Prioritas 2', formData.prioritas_2 || 'Tidak dipilih'],
           ['Alasan Prioritas 2', formData.prioritas_2 ? (formData.alasan_2 || '-') : '-'],
           ['Prioritas 3', formData.prioritas_3 || 'Tidak dipilih'],
-          ['Alasan Prioritas 3', formData.prioritas_3 ? (formData.alasan_3 || '-') : '-'],
-          ...(formData.prioritas_1 === OPSI_PELATIHAN_LAINNYA ? [['Usulan Pelatihan Lainnya', formData.usulan_pelatihan || '-']] : [])
+          ['Alasan Prioritas 3', formData.prioritas_3 ? (formData.alasan_3 || '-') : '-']
         ];
         if (selectedTrainingPriorities.some(isPubbmTraining)) {
           pelatihanSummaryRows.push(['Akses Peralatan PUBBM', formData.akses_pubbm || '-']);
@@ -2380,14 +2372,11 @@
         const reasonOptions = (num === 1 && getTrainingBranch().key === 'pmb')
           ? PRIORITY_REASONS
           : PRIORITY_REASONS_WITH_NONE;
-        // Jika Prioritas 1 = "Pelatihan Lainnya", alasan tidak wajib diisi
-        const isLainnya = num === 1 && priorityVal === OPSI_PELATIHAN_LAINNYA;
         slotEl.appendChild(createSelectField({
           id: `alasan_${num}`,
           label: `Alasan memilih pelatihan tersebut sebagai prioritas ${num}`,
-          hint: isLainnya ? 'Opsional' : '',
           options: reasonOptions,
-          required: !isLainnya,
+          required: true,
           placeholder: `Pilih alasan prioritas ${num}...`
         }));
       }
@@ -2420,19 +2409,6 @@
       } else if (formData.akses_peralatan_tbo) {
         delete formData.akses_peralatan_tbo;
         saveDraft();
-      }
-    }
-
-    function renderUsulanPelatihan(priorityVal, slotEl) {
-      slotEl.innerHTML = '';
-      if (priorityVal === OPSI_PELATIHAN_LAINNYA) {
-        slotEl.appendChild(createTextareaField({
-          id: 'usulan_pelatihan',
-          label: 'Usulan Pelatihan Lainnya',
-          placeholder: 'Tuliskan usulan topik atau jenis pelatihan bidang yang Anda butuhkan, beserta alasannya...',
-          maxLength: 1000,
-          required: true
-        }));
       }
     }
 
@@ -2608,14 +2584,11 @@
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((formData.email_unit_kerja || '').trim())) markError('email_unit_kerja', 'Format email unit kerja tidak valid.');
       } else if (currentStage === 3) {
-        // Prioritas 1 wajib; alasan Prioritas 1 wajib kecuali jika memilih "Pelatihan Lainnya"
+        // Prioritas 1 dan alasannya wajib diisi
         if (!formData.prioritas_1) markError('prioritas_1');
-        if (formData.prioritas_1 && formData.prioritas_1 !== OPSI_PELATIHAN_LAINNYA && !formData.alasan_1) markError('alasan_1');
+        if (formData.prioritas_1 && !formData.alasan_1) markError('alasan_1');
         if (formData.prioritas_2 && !formData.alasan_2) markError('alasan_2');
         if (formData.prioritas_3 && !formData.alasan_3) markError('alasan_3');
-        if (formData.prioritas_1 === OPSI_PELATIHAN_LAINNYA && !(formData.usulan_pelatihan || '').trim()) {
-          markError('usulan_pelatihan', 'Tuliskan usulan pelatihan Anda.');
-        }
         const selectedTrainingPriorities = getSelectedTrainingPriorities();
         if (selectedTrainingPriorities.some(isPubbmTraining) && !formData.akses_pubbm) {
           markError('akses_pubbm', 'Silakan pilih Ya atau Tidak.');
@@ -2670,11 +2643,6 @@
         renderAll();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
-      }
-
-      // Pastikan usulan lama (dari draf sebelumnya) tidak ikut terkirim jika Prioritas 1 bukan "Pelatihan Lainnya"
-      if (formData.prioritas_1 !== OPSI_PELATIHAN_LAINNYA) {
-        delete formData.usulan_pelatihan;
       }
 
       const btnNext = document.getElementById('btnNext');
